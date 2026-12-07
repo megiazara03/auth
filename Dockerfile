@@ -15,3 +15,5 @@ COPY src ./src
 
 EXPOSE 3001
 CMD ["src/index.js"]
+
+MAINTAINER test-error
