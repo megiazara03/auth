@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE_NAME: topicos2025/entradasya-auth
+  IMAGE_NAME: ${{ vars.IMAGE_NAME }}
 
 jobs:
   stage-1-scan-code:
@@ -209,7 +209,7 @@ jobs:
               curl -fsSL https://get.docker.com | sudo sh
               sudo systemctl enable --now docker
             fi
-            sudo docker pull topicos2025/entradasya-auth:latest
+            sudo docker pull ${{ vars.IMAGE_NAME }}:latest
             sudo docker rm -f entradasya-auth || true
-            sudo docker run -d --name entradasya-auth --restart unless-stopped -p 3001:3001 topicos2025/entradasya-auth:latest
+            sudo docker run -d --name entradasya-auth --restart unless-stopped -p 3001:3001 ${{ vars.IMAGE_NAME }}:latest
           EOF
