@@ -12,7 +12,8 @@ ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
-
+USER nonroot
 EXPOSE 3001
 CMD ["src/index.js"]
+
 
